@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Crawl-delay: 1
 
-Sitemap: https://spiral.relentlesscurious.com/sitemap.xml
+Sitemap: https://spiral.ianrandmckenzie.com/sitemap.xml

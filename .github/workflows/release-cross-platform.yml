@@ -138,7 +138,7 @@ jobs:
         uses: nttld/setup-ndk@v1
         id: setup-ndk
         with:
-          ndk-version: r26d
+          ndk-version: 30.0.15729638
           link-to-sdk: true
 
       - name: install Android targets

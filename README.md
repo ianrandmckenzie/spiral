@@ -2,7 +2,7 @@
 
 **Interactive spiral visualization with prime number highlighting, animated coefficients, rotation effects, and customizable parameters.**
 
-🌐 **Play Online**: [spiral.relentlesscurious.com](https://spiral.relentlesscurious.com)
+🌐 **Play Online**: [spiral.ianrandmckenzie.com](https://spiral.ianrandmckenzie.com)
 
 Inspired by Robert Sacks and the Sacks Spiral. Learn more at [NumberSpiral.com](https://numberspiral.com/)
 
@@ -18,7 +18,7 @@ Inspired by Robert Sacks and the Sacks Spiral. Learn more at [NumberSpiral.com](
 - **iOS**: Available through TestFlight (contact for access)
 
 ### Web Application
-- **Browser**: No installation required - visit [spiral.relentlesscurious.com](https://spiral.relentlesscurious.com)
+- **Browser**: No installation required - visit [spiral.ianrandmckenzie.com](https://spiral.ianrandmckenzie.com)
 
 ## Features
 

@@ -2,7 +2,7 @@
   "name": "spiral_animator",
   "description": "Interactive spiral visualization with prime number highlighting, animated coefficients, rotation effects, and customizable parameters. Explore mathematical patterns in an immersive fullscreen experience.",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -15,7 +15,7 @@
     "android:init": "tauri android init",
     "android:dev": "tauri android dev",
     "android:build": "tauri android build",
-    "android:build:release": "tauri android build --release",
+    "android:build:release": "node scripts/run-with-dotenv.mjs tauri android build",
     "ios:init": "tauri ios init",
     "ios:dev": "tauri ios dev",
     "ios:build": "tauri ios build",
@@ -47,7 +47,7 @@
   "bugs": {
     "url": "https://github.com/ianrandmckenzie/spiral_animator/issues"
   },
-  "homepage": "https://spiral.relentlesscurious.com",
+  "homepage": "https://spiral.ianrandmckenzie.com",
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.10",
     "@tauri-apps/cli": "^2.6.2",

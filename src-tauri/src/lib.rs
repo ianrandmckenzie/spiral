@@ -12,20 +12,23 @@ pub fn run() {
         )?;
       }
 
-      // Configure window size constraints based on screen size
-      let app_handle = app.handle().clone();
+      #[cfg(not(mobile))]
+      {
+        // Configure window size constraints based on screen size
+        let app_handle = app.handle().clone();
 
-      // Try to get the main window and configure it
-      if let Some(window) = app.get_webview_window("main") {
-        configure_window_constraints(&window);
-      }
-
-      // Also listen for window creation events
-      app.listen("tauri://window-created", move |_event| {
-        if let Some(window) = app_handle.get_webview_window("main") {
+        // Try to get the main window and configure it
+        if let Some(window) = app.get_webview_window("main") {
           configure_window_constraints(&window);
         }
-      });
+
+        // Also listen for window creation events
+        app.listen("tauri://window-created", move |_event| {
+          if let Some(window) = app_handle.get_webview_window("main") {
+            configure_window_constraints(&window);
+          }
+        });
+      }
 
       Ok(())
     })
@@ -33,6 +36,7 @@ pub fn run() {
     .expect("error while running tauri application");
 }
 
+#[cfg(not(mobile))]
 fn configure_window_constraints(window: &tauri::WebviewWindow) {
   // Get the primary monitor
   if let Ok(monitor) = window.primary_monitor() {

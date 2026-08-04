@@ -53,7 +53,7 @@ jobs:
               - **iOS**: Available through TestFlight or App Store
 
               ### Web Application
-              - **Web**: [https://spiral.relentlesscurious.com](https://spiral.relentlesscurious.com)
+              - **Web**: [https://spiral.ianrandmckenzie.com](https://spiral.ianrandmckenzie.com)
 
               ## Features
               Interactive spiral visualization with prime number highlighting, animated coefficients, rotation effects, and customizable parameters.
@@ -159,7 +159,7 @@ jobs:
         uses: nttld/setup-ndk@v1
         id: setup-ndk
         with:
-          ndk-version: r26d
+          ndk-version: 30.0.15729638
           link-to-sdk: true
 
       - name: install Android targets

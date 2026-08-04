@@ -149,7 +149,7 @@ After successful build and upload to CrabNebula Cloud:
 
 1. **Mobile builds fail**: Ensure platform is initialized locally first
 2. **Code signing errors**: Verify all certificates and secrets are correctly configured
-3. **Android NDK issues**: Make sure NDK version matches the workflow (r26d)
+3. **Android NDK issues**: Make sure NDK version matches the workflow (30.0.15729638)
 4. **iOS build fails**: Ensure Xcode and CocoaPods are properly installed
 
 ### Testing Builds Locally
