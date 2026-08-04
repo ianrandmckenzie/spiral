@@ -23,6 +23,78 @@ if (typeof cancelIdleCallback === 'undefined') {
   };
 }
 
+const startupQueryParams = new URLSearchParams(window.location.search)
+
+function getStartupNumberParam(name) {
+  const value = startupQueryParams.get(name)
+
+  if (value === null) {
+    return null
+  }
+
+  const parsedValue = Number.parseFloat(value)
+  return Number.isFinite(parsedValue) ? parsedValue : null
+}
+
+function getStartupBooleanParam(...names) {
+  for (const name of names) {
+    const value = startupQueryParams.get(name)
+
+    if (value === 'true') {
+      return true
+    }
+
+    if (value === 'false') {
+      return false
+    }
+  }
+
+  return null
+}
+
+const tutorialMode = startupQueryParams.get('tutorial')
+const dotSizeOverride = getStartupNumberParam('dotSize')
+const primeSizeOverride = getStartupNumberParam('primeSize')
+const maxNOverride = getStartupNumberParam('maxN')
+const spiralCoeffOverride = getStartupNumberParam('spiralCoeff')
+const disableTooltipsOverride = getStartupBooleanParam('disableTooltips', 'disableTootips')
+const disableSidebarOverride = getStartupBooleanParam('disableSidebar')
+let startupPresetOverridesPending = 0
+
+if (dotSizeOverride !== null) {
+  startupPresetOverridesPending += 1
+}
+
+if (primeSizeOverride !== null) {
+  startupPresetOverridesPending += 1
+}
+
+if (maxNOverride !== null) {
+  startupPresetOverridesPending += 1
+}
+
+if (spiralCoeffOverride !== null) {
+  startupPresetOverridesPending += 1
+}
+
+if (disableTooltipsOverride !== null) {
+  startupPresetOverridesPending += 1
+}
+
+if (disableSidebarOverride !== null) {
+  startupPresetOverridesPending += 1
+}
+
+window.__screenshotPresetReady = startupPresetOverridesPending === 0
+
+function markStartupPresetApplied() {
+  if (startupPresetOverridesPending > 0) {
+    startupPresetOverridesPending -= 1
+  }
+
+  window.__screenshotPresetReady = startupPresetOverridesPending === 0
+}
+
 const canvas = document.getElementById('spiralCanvas')
 const ctx    = canvas.getContext('2d')
 
@@ -677,7 +749,20 @@ function loadPreferences() {
 
   // Load sidebar state
   objectStore.get('sidebarCollapsed').onsuccess = (event) => {
-    if (event.target.result) {
+    if (disableSidebarOverride !== null) {
+      const sidebar = document.getElementById('sidebar');
+      const toggle = document.getElementById('sidebarToggle');
+      const fullscreenToggle = document.getElementById('fullscreenToggle');
+      const isDisabled = disableSidebarOverride;
+
+      sidebar.classList.toggle('collapsed', isDisabled);
+      sidebar.style.display = isDisabled ? 'none' : 'flex';
+      toggle.style.display = isDisabled ? 'none' : 'flex';
+      fullscreenToggle.style.display = isDisabled ? 'none' : 'flex';
+      updateButtonText(toggle, isDisabled ? '☰' : '✕');
+      toggle.setAttribute('aria-expanded', (!isDisabled).toString());
+      markStartupPresetApplied();
+    } else if (event.target.result) {
       const sidebar = document.getElementById('sidebar');
       const toggle = document.getElementById('sidebarToggle');
       if (event.target.result.value) {
@@ -699,7 +784,13 @@ function loadPreferences() {
 
   // Load spiral coefficient
   objectStore.get('spiralCoeff').onsuccess = (event) => {
-    if (event.target.result && event.target.result.value !== undefined) {
+    if (spiralCoeffOverride !== null) {
+      spiralCoeff = spiralCoeffOverride;
+      document.getElementById('spiralSlider').value = spiralCoeff;
+      document.getElementById('spiralNumber').value = spiralCoeff;
+      computePoints();
+      markStartupPresetApplied();
+    } else if (event.target.result && event.target.result.value !== undefined) {
       const loadedValue = parseFloat(event.target.result.value);
       // Validate the loaded value
       if (!isNaN(loadedValue) && isFinite(loadedValue) && loadedValue > 0) {
@@ -721,7 +812,13 @@ function loadPreferences() {
 
   // Load maxN
   objectStore.get('maxN').onsuccess = (event) => {
-    if (event.target.result) {
+    if (maxNOverride !== null) {
+      maxN = maxNOverride;
+      document.getElementById('maxNSlider').value = maxN;
+      document.getElementById('maxNNumber').value = maxN;
+      computePoints();
+      markStartupPresetApplied();
+    } else if (event.target.result) {
       maxN = event.target.result.value;
       document.getElementById('maxNSlider').value = maxN;
       document.getElementById('maxNNumber').value = maxN;
@@ -805,7 +902,12 @@ function loadPreferences() {
 
   // Load dot size
   objectStore.get('dotSize').onsuccess = (event) => {
-    if (event.target.result) {
+    if (dotSizeOverride !== null) {
+      dotSize = dotSizeOverride;
+      document.getElementById('dotSizeSlider').value = dotSize;
+      document.getElementById('dotSizeNumber').value = dotSize;
+      markStartupPresetApplied();
+    } else if (event.target.result) {
       dotSize = event.target.result.value;
       document.getElementById('dotSizeSlider').value = dotSize;
       document.getElementById('dotSizeNumber').value = dotSize;
@@ -814,7 +916,12 @@ function loadPreferences() {
 
   // Load prime size
   objectStore.get('primeSize').onsuccess = (event) => {
-    if (event.target.result) {
+    if (primeSizeOverride !== null) {
+      primeSize = primeSizeOverride;
+      document.getElementById('primeSizeSlider').value = primeSize;
+      document.getElementById('primeSizeNumber').value = primeSize;
+      markStartupPresetApplied();
+    } else if (event.target.result) {
       primeSize = event.target.result.value;
       document.getElementById('primeSizeSlider').value = primeSize;
       document.getElementById('primeSizeNumber').value = primeSize;
@@ -2367,7 +2474,12 @@ function initTooltipToggle() {
 
   if (disableTooltipsCheckbox) {
     // Load saved preference
-    if (db) {
+    if (disableTooltipsOverride !== null) {
+      tooltipsEnabled = !disableTooltipsOverride;
+      disableTooltipsCheckbox.checked = !tooltipsEnabled;
+      updateTooltipVisibility();
+      markStartupPresetApplied();
+    } else if (db) {
       const transaction = db.transaction([STORE_NAME], 'readonly');
       const objectStore = transaction.objectStore(STORE_NAME);
       objectStore.get('tooltipsEnabled').onsuccess = (event) => {
@@ -2390,6 +2502,16 @@ function initTooltipToggle() {
 // Initialize tutorial system
 function initTutorial() {
   try {
+    if (tutorialMode === 'off') {
+      window.tutorialManager = null;
+      window.startTutorial = () => {};
+      window.resetTutorial = () => {};
+      window.forceResetTutorial = () => {};
+      window.getTutorialStats = () => null;
+      console.log('Tutorial disabled via query parameter');
+      return;
+    }
+
     // Create tutorial manager instance
     tutorialManager = new TutorialManager();
 

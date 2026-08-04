@@ -62,6 +62,7 @@ npm run tauri:dev
 npm run dev                # Start web dev server
 npm run build              # Build web app
 npm run preview            # Preview built web app
+npm run screenshots        # Build, serve, and capture store-ready screenshots
 
 # Desktop development
 npm run tauri:dev          # Start desktop dev mode
@@ -80,6 +81,8 @@ npm run ios:build          # Build iOS app
 ### Mobile Development Setup
 
 See [DISTRIBUTION_SETUP.md](./DISTRIBUTION_SETUP.md) for complete mobile development setup instructions.
+
+The screenshot runner loads the app with `?tutorial=off` so the tutorial does not appear during capture.
 
 ## Release Process
 

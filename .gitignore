@@ -40,3 +40,4 @@ src-tauri/gen/
 # Temporary files
 .tmp/
 temp/
+screenshots/
