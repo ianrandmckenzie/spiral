@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "spiral_animator",
+  "productName": "Spiral Animator",
   "version": "1.0.3",
   "identifier": "com.relentlesscurious.spiral",
   "build": {

@@ -63,11 +63,11 @@ if (!updated.includes('val keystorePropertiesFile = rootProject.file("keystore.p
 }
 
 if (updated.includes('compileSdk = 34')) {
-  updated = updated.replace('    compileSdk = 34', '    compileSdk = 35');
+  updated = updated.replace('    compileSdk = 34', '    compileSdk = 36');
 }
 
 if (updated.includes('targetSdk = 34')) {
-  updated = updated.replace('        targetSdk = 34', '        targetSdk = 35');
+  updated = updated.replace('        targetSdk = 34', '        targetSdk = 36');
 }
 
 if (!updated.includes('signingConfigs {')) {

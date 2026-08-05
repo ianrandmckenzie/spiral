@@ -37,7 +37,7 @@ body.canvaspage  {
 
 .sidebar-toggle {
   position: fixed;
-  top: 10px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
   left: 175px;
   z-index: 1001;
   background: rgba(33, 33, 33, 0.9);
@@ -262,7 +262,7 @@ body.canvaspage  {
 
 .fullscreen-toggle {
   position: fixed;
-  top: 10px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
   left: 225px;
   z-index: 1001;
   background: rgba(33, 33, 33, 0.9);
@@ -768,8 +768,8 @@ kbd {
 /* Mobile fullscreen exit button */
 .mobile-fullscreen-exit {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
   z-index: 1002;
   background: rgba(33, 33, 33, 0.9);
   border: 1px solid #00cc00;
@@ -953,6 +953,7 @@ kbd {
   justify-content: center;
   animation: tutorial-fade-in 0.3s ease-in;
   backdrop-filter: blur(0.4px);
+  box-sizing: border-box;
 }
 
 .tutorial-overlay.tutorial-fade-out {
@@ -1258,22 +1259,32 @@ kbd {
 
 /* Mobile responsive tutorial styles */
 @media (max-width: 768px) {
+  .tutorial-overlay {
+    align-items: flex-start;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .tutorial-content {
-    margin: 20px;
-    width: calc(100vw - 40px);
+    margin: 0;
+    width: min(100%, 560px);
     max-width: none;
+    max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 32px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .tutorial-header {
-    padding: 15px 20px 0;
+    padding: 14px 16px 0;
   }
 
   .tutorial-body {
-    padding: 0 20px;
+    padding: 0 16px;
   }
 
   .tutorial-footer {
-    padding: 15px 20px;
+    padding: 15px 16px 16px;
   }
 
   .tutorial-title {
@@ -1300,8 +1311,8 @@ kbd {
   }
 
   .tutorial-help-btn {
-    bottom: 15px;
-    right: 15px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 15px);
+    right: calc(env(safe-area-inset-right, 0px) + 15px);
     width: 45px;
     height: 45px;
     font-size: 18px;

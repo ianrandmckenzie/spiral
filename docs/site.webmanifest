@@ -1,7 +1,7 @@
 {
-  "name": "Spiral Animator - Interactive Sound Grid",
+  "name": "Spiral Animator",
   "short_name": "Spiral Animator",
-  "description": "Interactive sound grid for creating and learning clicking sounds and glossolalia",
+  "description": "Interactive spiral visualization with prime number highlighting, animated coefficients, rotation effects, and customizable parameters.",
   "icons": [
     {
       "src": "/favicon-96x96.png",
